@@ -17,19 +17,20 @@ export interface SavedCard {
 }
 
 // API 1: GET /api/v1/cards
-// Response: { status, message, data: { cards } }
 export interface GetSavedCardsResponseData {
   cards: SavedCard[];
 }
 
 export type GetSavedCardsResponse =
-  | SuccessApiResponse<GetSavedCardsResponseData, "Payment cards fetched successfully">
+  | SuccessApiResponse<
+      GetSavedCardsResponseData,
+      "Payment cards fetched successfully"
+    >
   | ApiErrorResponse;
 
 // API 2: POST /api/v1/cards/setup-intent
-// Response: { status, message, data: { clientSecret } }
 export interface CreateCardSetupIntentResponseData {
-  clientSecret: string;
+  clientSecret: string | null;
 }
 
 export type CreateCardSetupIntentResponse =
@@ -40,13 +41,11 @@ export type CreateCardSetupIntentResponse =
   | ApiErrorResponse;
 
 // API 3: PATCH /api/v1/cards/:id/default
-// Response: { status, message, data: null }
 export type SetDefaultCardResponse =
   | SuccessApiResponse<null, "Default payment card updated successfully">
   | ApiErrorResponse;
 
 // API 4: DELETE /api/v1/cards/:id
-// Response: { status, message, data: null }
 export type DeleteSavedCardResponse =
   | SuccessApiResponse<null, "Payment card removed successfully">
   | ApiErrorResponse;
