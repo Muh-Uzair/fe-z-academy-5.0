@@ -1,13 +1,13 @@
 import ResetPassword from "@/features/auth-and-user-management/ResetPassword";
 
 type ResetPasswordPageProps = {
-  searchParams: Promise<{ otp?: string }>;
+  searchParams: Promise<{ email?: string; otp?: string }>;
 };
 
 const ResetPasswordPage = async ({ searchParams }: ResetPasswordPageProps) => {
-  const { otp = "" } = await searchParams;
+  const { email = "", otp = "" } = await searchParams;
 
-  return <ResetPassword otp={otp} />;
+  return <ResetPassword email={email} otp={otp} />;
 };
 
 export default ResetPasswordPage;

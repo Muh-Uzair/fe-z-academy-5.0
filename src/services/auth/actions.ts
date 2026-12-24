@@ -144,10 +144,14 @@ export async function rotateTokenAction(): Promise<RotateTokenResponse> {
 export async function forgetPasswordAction(data: {
   email: string;
 }): Promise<ForgetPasswordResponse> {
-  const res = await apiClient("/auth/forget-password", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
+  const res = await apiClient(
+    "/auth/forget-password",
+    {
+      method: "POST",
+      body: JSON.stringify(data),
+    },
+    { includeCookies: false },
+  );
 
   const json: ForgetPasswordResponse = await res.json();
 
@@ -155,13 +159,18 @@ export async function forgetPasswordAction(data: {
 }
 
 export async function resetPasswordAction(data: {
+  email: string;
   otp: string;
   newPassword: string;
 }): Promise<ResetPasswordResponse> {
-  const res = await apiClient("/auth/reset-password", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
+  const res = await apiClient(
+    "/auth/reset-password",
+    {
+      method: "POST",
+      body: JSON.stringify(data),
+    },
+    { includeCookies: false },
+  );
 
   const json: ResetPasswordResponse = await res.json();
 

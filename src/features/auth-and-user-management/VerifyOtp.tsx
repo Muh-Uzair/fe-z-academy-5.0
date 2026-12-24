@@ -16,7 +16,11 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import { resendOtpAction, verifyOtpAction } from "@/services/auth/actions";
+import {
+  forgetPasswordAction,
+  resendOtpAction,
+  verifyOtpAction,
+} from "@/services/auth/actions";
 import useClientAction from "@/hooks/useClientAction";
 
 const OTP_LENGTH = 6;
@@ -38,17 +42,19 @@ const VerifyOtp = ({ email = "", mode = "" }: VerifyOtpProps) => {
 
   const handleVerifyOtp = async () => {
     if (otp.length !== OTP_LENGTH) return;
+    if (!normalizedEmail) return;
 
     // In reset-password mode the OTP is only verified by the backend when
     // reset-password is called, so we don't hit verify-otp here — just
     // forward the OTP along to the reset-password page.
     if (isResetPasswordMode) {
-      const params = new URLSearchParams({ otp });
+      const params = new URLSearchParams({
+        email: normalizedEmail,
+        otp,
+      });
       router.push(`/reset-password?${params.toString()}`);
       return;
     }
-
-    if (!normalizedEmail) return;
 
     const response = await runVerifyOtpAction(() =>
       verifyOtpAction({
@@ -65,6 +71,15 @@ const VerifyOtp = ({ email = "", mode = "" }: VerifyOtpProps) => {
 
   const handleResendOtp = async () => {
     if (!normalizedEmail) return;
+
+    if (isResetPasswordMode) {
+      await runResendOtpAction(() =>
+        forgetPasswordAction({
+          email: normalizedEmail,
+        }),
+      );
+      return;
+    }
 
     await runResendOtpAction(() =>
       resendOtpAction({
@@ -120,24 +135,22 @@ const VerifyOtp = ({ email = "", mode = "" }: VerifyOtpProps) => {
             isLoading={isVerifyLoading}
             disabled={
               otp.length !== OTP_LENGTH ||
-              (!isResetPasswordMode && !normalizedEmail)
+              !normalizedEmail
             }
           >
             Verify OTP
           </AppButton>
 
-          {!isResetPasswordMode && (
-            <AppButton
-              type="button"
-              variant="outline"
-              className="w-full"
-              onClick={handleResendOtp}
-              isLoading={isResendLoading}
-              disabled={!normalizedEmail}
-            >
-              Resend OTP
-            </AppButton>
-          )}
+          <AppButton
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={handleResendOtp}
+            isLoading={isResendLoading}
+            disabled={!normalizedEmail}
+          >
+            Resend OTP
+          </AppButton>
         </CardContent>
       </Card>
     </div>

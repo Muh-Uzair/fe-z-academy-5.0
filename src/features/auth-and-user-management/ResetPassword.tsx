@@ -30,6 +30,8 @@ import useClientAction from "@/hooks/useClientAction";
 
 const resetPasswordSchema = z
   .object({
+    email: z.email("Please enter a valid email address."),
+    otp: z.string().regex(/^\d{6}$/, "OTP must be exactly 6 digits."),
     newPassword: z
       .string()
       .min(8, "Password must be at least 8 characters long."),
@@ -45,13 +47,15 @@ const resetPasswordSchema = z
 type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
 
 type ResetPasswordProps = {
+  email?: string;
   otp?: string;
 };
 
-const ResetPassword = ({ otp = "" }: ResetPasswordProps) => {
+const ResetPassword = ({ email = "", otp = "" }: ResetPasswordProps) => {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const normalizedEmail = email.trim();
   const normalizedOtp = otp.trim();
   const { run: runResetPasswordAction, isLoading } = useClientAction();
 
@@ -59,17 +63,20 @@ const ResetPassword = ({ otp = "" }: ResetPasswordProps) => {
     resolver: zodResolver(resetPasswordSchema),
     mode: "onChange",
     defaultValues: {
+      email: normalizedEmail,
+      otp: normalizedOtp,
       newPassword: "",
       confirmPassword: "",
     },
   });
 
   const onSubmit = async (values: ResetPasswordFormValues) => {
-    if (!normalizedOtp) return;
+    if (!values.email || !values.otp) return;
 
     const response = await runResetPasswordAction(() =>
       resetPasswordAction({
-        otp: normalizedOtp,
+        email: values.email,
+        otp: values.otp,
         newPassword: values.newPassword,
       }),
     );
@@ -85,9 +92,9 @@ const ResetPassword = ({ otp = "" }: ResetPasswordProps) => {
         <CardHeader>
           <CardTitle>Reset Password</CardTitle>
           <CardDescription>
-            {normalizedOtp
+            {normalizedEmail && normalizedOtp
               ? "Choose a new password for your account."
-              : "This reset link is missing an OTP. Please restart the forgot password flow."}
+              : "This reset link is missing required details. Please restart the forgot password flow."}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -177,7 +184,11 @@ const ResetPassword = ({ otp = "" }: ResetPasswordProps) => {
               <AppButton
                 type="submit"
                 className="w-full"
-                disabled={form.formState.isSubmitting || !normalizedOtp}
+                disabled={
+                  form.formState.isSubmitting ||
+                  !normalizedEmail ||
+                  !normalizedOtp
+                }
                 isLoading={isLoading}
               >
                 Reset Password
