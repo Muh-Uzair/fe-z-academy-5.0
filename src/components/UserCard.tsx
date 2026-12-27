@@ -1,6 +1,7 @@
 "use client";
 
 import React, { ReactNode } from "react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { GraduationCap, Briefcase, Mail } from "lucide-react";
@@ -19,6 +20,14 @@ interface UserCardProps {
   footer?: ReactNode;
 }
 
+const getInitials = (fullName: string) =>
+  fullName
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join("");
+
 const UserCard = ({ user, footer = null }: UserCardProps) => {
   return (
     <div className="w-full rounded-2xl border bg-card text-card-foreground shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col group">
@@ -30,11 +39,12 @@ const UserCard = ({ user, footer = null }: UserCardProps) => {
           </Badge>
         </div>
         
-        <img
-          src={user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.fullName)}&background=random`}
-          alt={user.fullName}
-          className="w-24 h-24 rounded-full object-cover border-4 border-background shadow-md group-hover:scale-105 transition-transform duration-500"
-        />
+        <Avatar className="size-24 border-4 border-background shadow-md group-hover:scale-105 transition-transform duration-500">
+          <AvatarImage src={user.avatar ?? undefined} alt={user.fullName} />
+          <AvatarFallback className="text-2xl font-semibold">
+            {getInitials(user.fullName)}
+          </AvatarFallback>
+        </Avatar>
         
         <h2 className="font-bold text-lg mt-4 text-center line-clamp-1 group-hover:text-primary transition-colors">
           {user.fullName}

@@ -12,15 +12,13 @@ import {
   Globe,
   GraduationCap,
   TrendingUp,
-  Sparkles,
   ChevronRight,
-  CheckCircle2
+  CheckCircle2,
 } from "lucide-react";
 
 import PublicNavbar from "@/components/PublicNavbar";
 import PublicFooter from "@/components/PublicFooter";
 import AppButton from "@/components/AppButton";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 interface AboutUsProps {

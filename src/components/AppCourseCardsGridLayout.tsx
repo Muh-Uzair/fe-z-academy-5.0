@@ -1,30 +1,21 @@
 "use client";
 
 import React, { ReactNode } from "react";
-import CourseCard from "@/components/CourseCard";
+import CourseCard, { type CourseCardCourse } from "@/components/CourseCard";
 import { Button } from "@/components/ui/button";
 import type { Pagination as PaginationMeta } from "@/response-types/userResponseTypes";
-import type { PublicCourseListItem } from "@/response-types/courseResponseTypes";
 
-// Extend the public course shape (the fields every list has) to allow the optional totalDurationWatchedInMinutes
-// and watchedCompletely fields used by the "in-progress" mode (student continue-watching).
-type Course = PublicCourseListItem & {
-  videoUrl?: string;
-  totalDurationWatchedInMinutes?: number;
-  watchedCompletely?: boolean;
-};
-
-interface AppCourseCardsGridLayoutProps {
-  courses: Course[];
+interface AppCourseCardsGridLayoutProps<T extends CourseCardCourse> {
+  courses: T[];
   upperHeader?: ReactNode;
   pagination?: boolean;
   paginationMeta?: PaginationMeta;
   onPageChange?: (page: number) => void;
-  renderFooter?: (course: Course) => ReactNode;
+  renderFooter?: (course: T) => ReactNode;
   mode?: "default" | "in-progress";
 }
 
-const AppCourseCardsGridLayout = ({
+const AppCourseCardsGridLayout = <T extends CourseCardCourse>({
   courses = [],
   upperHeader = null,
   pagination = false,
@@ -32,7 +23,7 @@ const AppCourseCardsGridLayout = ({
   onPageChange,
   renderFooter,
   mode = "default",
-}: AppCourseCardsGridLayoutProps) => {
+}: AppCourseCardsGridLayoutProps<T>) => {
   return (
     <div className="flex flex-col">
       {/* Header */}

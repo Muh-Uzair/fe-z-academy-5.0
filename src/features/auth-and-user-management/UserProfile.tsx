@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import AppSearchBar from "@/components/AppSearchBar";
 import AppCourseCardsGridLayout from "@/components/AppCourseCardsGridLayout";
@@ -69,9 +70,11 @@ const UserProfile = ({
         </div>
 
         {user.avatar ? (
-          <img
+          <Image
             src={user.avatar}
             alt={user.fullName}
+            width={128}
+            height={128}
             className="w-32 h-32 rounded-full object-cover border-4 border-background shadow-md flex-shrink-0"
           />
         ) : (

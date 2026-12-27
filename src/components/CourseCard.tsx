@@ -32,6 +32,8 @@ interface CourseCardProps {
   mode?: "default" | "in-progress";
 }
 
+type CourseCardCourse = CourseCardProps["course"];
+
 const CourseCard = ({ course, footer = null, mode = "default" }: CourseCardProps) => {
   const thumbnailSrc = course.thumbnailUrl || course.thumbnail;
   const watchedPercent =
@@ -157,3 +159,4 @@ const CourseCard = ({ course, footer = null, mode = "default" }: CourseCardProps
 };
 
 export default CourseCard;
+export type { CourseCardCourse };

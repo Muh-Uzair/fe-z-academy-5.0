@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import {
   DollarSign,
@@ -22,6 +22,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+import { useIsMounted } from "@/hooks/useIsMounted";
 import PageFlexCol from "@/components/PageFlexCol";
 import PageHeader from "@/components/PageHeader";
 import StatCard from "@/components/StatCard";
@@ -57,11 +58,7 @@ const DONUT_COLORS = [
 
 const InstructorDashboard = ({ data, period }: InstructorDashboardProps) => {
   const router = useRouter();
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useIsMounted();
 
   const updateQuery = (next: { period?: DashboardPeriod }) => {
     const nextPeriod = next.period ?? period;

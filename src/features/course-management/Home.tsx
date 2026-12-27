@@ -166,9 +166,9 @@ export default function Home({
             <div key={cat._id} className="group relative p-8 rounded-[2rem] border border-transparent bg-muted/40 hover:bg-white hover:border-primary/20 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] transition-all duration-300 cursor-pointer overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-full -mr-8 -mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               
-              <div className="bg-white shadow-sm w-16 h-16 rounded-2xl flex items-center justify-center overflow-hidden group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/20 transition-all duration-300 mb-6 border border-border/50">
+              <div className="relative bg-white shadow-sm w-16 h-16 rounded-2xl flex items-center justify-center overflow-hidden group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/20 transition-all duration-300 mb-6 border border-border/50">
                 {cat.imageUrl ? (
-                  <img src={cat.imageUrl} alt={cat.name} className="w-full h-full object-cover" />
+                  <Image src={cat.imageUrl} alt={cat.name} fill sizes="64px" className="object-cover" />
                 ) : (
                   <MonitorPlay className="h-8 w-8 text-primary" />
                 )}

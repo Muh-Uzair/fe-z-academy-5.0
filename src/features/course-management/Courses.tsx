@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import PublicNavbar from "@/components/PublicNavbar";
@@ -14,7 +13,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Separator } from "@/components/ui/separator";
-import { Switch } from "@/components/ui/switch";
 import PagedSearchSelect, {
   type PagedSearchSelectItem,
 } from "@/components/PagedSearchSelect";
@@ -364,7 +362,7 @@ const Courses = ({
 
             {/* Courses grid */}
             <AppCourseCardsGridLayout
-              courses={courses as any}
+              courses={courses}
               pagination={true}
               paginationMeta={pagination}
               onPageChange={(p) => updateQuery({ page: p })}

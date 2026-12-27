@@ -32,8 +32,6 @@ const BrowseCourses = ({ courses, pagination, search }: BrowseCoursesProps) => {
     router.push(`/student/browse-courses${query ? `?${query}` : ""}`);
   };
 
-  const gridCourses = courses as any;
-
   return (
     <PageFlexCol>
       <PageHeader
@@ -42,7 +40,7 @@ const BrowseCourses = ({ courses, pagination, search }: BrowseCoursesProps) => {
       />
 
       <AppCourseCardsGridLayout
-        courses={gridCourses}
+        courses={courses}
         upperHeader={
           <div className="max-w-sm">
             <AppSearchBar

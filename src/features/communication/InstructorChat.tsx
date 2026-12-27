@@ -38,7 +38,7 @@ const InstructorChat = () => {
       />
 
       <AppCourseCardsGridLayout
-        courses={filteredCourses as any}
+        courses={filteredCourses}
         upperHeader={upperHeader}
         pagination={true}
         renderFooter={(course) => (
