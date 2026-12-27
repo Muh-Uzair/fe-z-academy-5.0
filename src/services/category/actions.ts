@@ -3,6 +3,7 @@
 import { apiClient } from "@/lib/apiClient";
 import { updateTag } from "next/cache";
 import { CATEGORY_TAGS } from "./tags";
+import { COURSE_TAGS } from "@/services/course/tags";
 import type {
   UploadCategoryImageResponse,
   CreateCategoryResponse,
@@ -54,8 +55,8 @@ export async function createCategoryAction(data: {
 
 /**
  * Admin only. Updates a category. All fields are optional, but at least one
- * must be sent. Blocked if any course still references the category. If
- * `imageKey` changes, the previous image is deleted from S3 by the backend.
+ * must be sent. If `imageKey` changes, the previous image is deleted from S3
+ * by the backend.
  */
 export async function updateCategoryAction(
   id: string,
@@ -75,12 +76,15 @@ export async function updateCategoryAction(
   // A server error can arrive after the change was saved (e.g. S3 cleanup
   // failed), so refresh unless the request was rejected outright.
   if (json.status !== "fail") {
-    // The backend blocks this update while any course uses the category, so no
-    // course (and no enrollment/transaction embedding one) can show its name or
-    // description — only category data is affected.
     updateTag(CATEGORY_TAGS.categories);
     updateTag(CATEGORY_TAGS.topCategories);
     updateTag(CATEGORY_TAGS.categoryDetails(id));
+    // Course lists and details embed categoryDetails (name, description, image).
+    // The details queries also carry the courses/publicCourses tags.
+    updateTag(COURSE_TAGS.courses);
+    updateTag(COURSE_TAGS.publicCourses);
+    updateTag(COURSE_TAGS.featuredCourses);
+    updateTag(COURSE_TAGS.trendingCourses);
   }
 
   return json;

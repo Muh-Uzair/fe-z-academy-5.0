@@ -12,6 +12,10 @@
 
 - Use `use cache` for responses that do not depend on the signed-in user, and
   `use cache: private` for responses scoped by user or role.
+- Data is reused for 60 seconds, like the backend's cache. Shared data is kept on
+  the Next.js server (`cacheLife` in `next.config.ts`). Private data is kept only
+  in the user's browser, per visited page (`experimental.staleTimes`), so a full
+  page reload fetches it again.
 - Give each query a cache tag and invalidate that tag from successful actions
   that change its data.
 - Refund-related cache invalidation happens when the refund action runs. The

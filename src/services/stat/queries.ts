@@ -17,7 +17,6 @@ type GetPlatformStatsSuccessResponse = Extract<
 export async function getPlatformStatsQuery(): Promise<GetPlatformStatsSuccessResponse> {
   "use cache";
   cacheTag(STAT_TAGS.platformStats);
-  cacheLife("minutes");
 
   try {
     const res = await apiClient(
@@ -31,9 +30,13 @@ export async function getPlatformStatsQuery(): Promise<GetPlatformStatsSuccessRe
       throw new Error(json.message);
     }
 
+    cacheLife("minutes");
     return json;
   } catch (err) {
     console.error("getPlatformStatsQuery failed:", err);
+    // Don't keep the placeholder zeros: retry almost immediately, and never
+    // prerender them into a page at build time.
+    cacheLife("seconds");
     return {
       status: "success",
       message: "Platform stats fetched successfully",

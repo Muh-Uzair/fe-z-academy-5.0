@@ -460,8 +460,10 @@ Do this when Student 1 has an enrollment, a review and a transaction.
 - [ ] Instructor (Window B, F5) 🔄: the category picker shows the new name.
 - [ ] Delete `QA Design` and confirm. ⚡ It disappears. Instructor picker (F5) no longer lists it.
 
-**13.2 Category with courses is protected** (Window A)
-- [ ] Edit `QA Web`. Toast: "Cannot update a category that has courses assigned to it".
+**13.2 Category with courses can be edited but not deleted** (Window A)
+- [ ] Edit `QA Web` (change the name). ⚡ The list shows the new name.
+- [ ] Public (F5) 🔄: Home top categories (if listed) and the course cards on `/courses` show the new name.
+- [ ] Change the name back to `QA Web`, because later steps use it.
 - [ ] Delete `QA Web`. Toast: "Cannot delete a category that has courses assigned to it".
 
 **13.3 Delete a course with no students**
@@ -524,7 +526,7 @@ Create a throwaway course `QA Delete Me` in `QA Web`, verify it as Admin, and wr
 | Refund | Reverse of payment: enrollments, transactions, revenue, student counts, reviews, dashboards, public counts |
 | Profile edit (name/avatar) | Own top bar and Local Storage; every list that shows that person's name (see Flow 10) |
 | Card add, default, delete | Cards list and checkout saved cards |
-| Category create, edit, delete | Categories list, course form picker, Home top categories (create/delete). Edit and delete are blocked while courses use the category |
+| Category create, edit, delete | Categories list, course form picker, Home top categories. Edit also updates the category name on every course card and course page. Delete is blocked while courses use the category |
 
 ---
 

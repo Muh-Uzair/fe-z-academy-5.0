@@ -49,6 +49,14 @@ export async function updateUserVerificationAction(
     }
     updateTag(USER_TAGS.userDetails(id));
     updateTag(DASHBOARD_TAGS.admin);
+    // Public reviews embed the student and instructor, and public courses embed
+    // the instructor, including their verification status.
+    updateTag(REVIEW_TAGS.reviews);
+    if (role !== "student") {
+      updateTag(COURSE_TAGS.publicCourses);
+      updateTag(COURSE_TAGS.featuredCourses);
+      updateTag(COURSE_TAGS.trendingCourses);
+    }
   }
 
   return json;
