@@ -72,7 +72,9 @@ export async function updateCategoryAction(
 
   const json: UpdateCategoryResponse = await res.json();
 
-  if (json.status === "success") {
+  // A server error can arrive after the change was saved (e.g. S3 cleanup
+  // failed), so refresh unless the request was rejected outright.
+  if (json.status !== "fail") {
     // The backend blocks this update while any course uses the category, so no
     // course (and no enrollment/transaction embedding one) can show its name or
     // description — only category data is affected.
@@ -97,7 +99,9 @@ export async function deleteCategoryAction(
 
   const json: DeleteCategoryResponse = await res.json();
 
-  if (json.status === "success") {
+  // A server error can arrive after the change was saved (e.g. S3 cleanup
+  // failed), so refresh unless the request was rejected outright.
+  if (json.status !== "fail") {
     updateTag(CATEGORY_TAGS.categories);
     updateTag(CATEGORY_TAGS.topCategories);
     updateTag(CATEGORY_TAGS.categoryDetails(id));

@@ -15,6 +15,7 @@ import PageFlexCol from "@/components/PageFlexCol";
 import PageHeader from "@/components/PageHeader";
 import StatCard from "@/components/StatCard";
 import AppTable from "@/components/AppTable";
+import UserNameWithAvatar from "@/components/UserNameWithAvatar";
 import AppButton from "@/components/AppButton";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import type {
@@ -159,9 +160,11 @@ const StudentDashboard = ({ data }: StudentDashboardProps) => {
                     <h3 className="font-semibold text-base line-clamp-1 group-hover:text-primary transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-muted-foreground">
-                      Instructor: {item.instructorName}
-                    </p>
+                    <UserNameWithAvatar
+                      name={item.instructorName}
+                      avatarUrl={item.instructorAvatarUrl}
+                      className="text-xs text-muted-foreground"
+                    />
 
                     <div className="mt-2 flex flex-col gap-1.5">
                       <div className="flex justify-between items-center text-xs">
@@ -256,9 +259,11 @@ const StudentDashboard = ({ data }: StudentDashboardProps) => {
               key: "instructorName",
               label: "Instructor",
               render: (_: unknown, row: StudentRecentTransaction) => (
-                <span className="text-muted-foreground">
-                  {row.instructorName}
-                </span>
+                <UserNameWithAvatar
+                  name={row.instructorName}
+                  avatarUrl={row.instructorAvatarUrl}
+                  className="text-muted-foreground"
+                />
               ),
             },
             {
@@ -335,9 +340,11 @@ const StudentDashboard = ({ data }: StudentDashboardProps) => {
               key: "instructorName",
               label: "Instructor",
               render: (_: unknown, row: StudentRecentReview) => (
-                <span className="text-muted-foreground">
-                  {row.instructorName}
-                </span>
+                <UserNameWithAvatar
+                  name={row.instructorName}
+                  avatarUrl={row.instructorAvatarUrl}
+                  className="text-muted-foreground"
+                />
               ),
             },
             {

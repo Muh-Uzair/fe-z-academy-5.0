@@ -26,6 +26,7 @@ import PageFlexCol from "@/components/PageFlexCol";
 import PageHeader from "@/components/PageHeader";
 import StatCard from "@/components/StatCard";
 import AppTable from "@/components/AppTable";
+import UserNameWithAvatar from "@/components/UserNameWithAvatar";
 import {
   Select,
   SelectContent,
@@ -439,7 +440,11 @@ const InstructorDashboard = ({ data, period }: InstructorDashboardProps) => {
               key: "studentName",
               label: "Student",
               render: (_: unknown, row: InstructorRecentReview) => (
-                <span className="text-muted-foreground">{row.studentName}</span>
+                <UserNameWithAvatar
+                  name={row.studentName}
+                  avatarUrl={row.studentAvatarUrl}
+                  className="text-muted-foreground"
+                />
               ),
             },
             {

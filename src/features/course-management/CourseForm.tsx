@@ -31,7 +31,7 @@ import PagedSearchSelect, {
   type PagedSearchSelectItem,
 } from "@/components/PagedSearchSelect";
 import type { Pagination } from "@/response-types/userResponseTypes";
-import type { CourseListItem } from "@/response-types/courseResponseTypes";
+import type { ViewableCourse } from "./CourseDetails";
 
 const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png"];
 const ACCEPTED_VIDEO_TYPES = ["video/mp4", "video/webm"];
@@ -56,7 +56,8 @@ const courseSchema = z.object({
     .number({
       error: "Course price is required.",
     })
-    .min(0, "Course price must be 0 or greater."),
+    // Stripe's minimum charge: a cheaper course can be saved but never bought.
+    .min(0.5, "Course price must be at least $0.50."),
   level: z.enum(["beginner", "intermediate", "advanced"] as const, {
     error: "Course level is required.",
   }),
@@ -121,7 +122,7 @@ interface CourseFormProps {
   categorySearch: string;
   onCategorySearchChange: (value: string) => void;
   onCategoryPageChange: (page: number) => void;
-  initialData?: CourseListItem | null;
+  initialData?: ViewableCourse | null;
   // Return `false` (or resolve to it) to signal failure — the form then
   // keeps the entered values instead of resetting, so the caller can retry.
   onSubmit: (
@@ -157,13 +158,13 @@ const emptyValues: CourseFormValues = {
 };
 
 const getDefaultValues = (
-  initialData?: CourseListItem | null,
+  initialData?: ViewableCourse | null,
 ): CourseFormValues => ({
   title: initialData?.title ?? "",
   description: initialData?.description ?? "",
   price: initialData?.price ?? 1,
   level: (initialData?.level as CourseLevel) ?? "beginner",
-  categoryId: initialData?.categoryDetails._id ?? "",
+  categoryId: initialData?.categoryDetails?._id ?? "",
   thumbnailFile: undefined,
   videoFile: undefined,
 });
@@ -461,12 +462,13 @@ const CourseForm = ({
                     <FormControl>
                       <Input
                         type="number"
-                        min="1"
+                        min="0.5"
                         step="0.01"
-                        value={field.value}
+                        value={Number.isNaN(field.value) ? "" : field.value}
                         disabled={isReadOnly}
                         onChange={(event) =>
-                          field.onChange(Number(event.target.value))
+                          // NaN keeps an empty input invalid; Number("") is 0.
+                          field.onChange(event.target.valueAsNumber)
                         }
                       />
                     </FormControl>
@@ -526,7 +528,7 @@ const CourseForm = ({
                         onValueChange={field.onChange}
                         onSearchChange={onCategorySearchChange}
                         onPageChange={onCategoryPageChange}
-                        selectedLabel={initialData?.categoryDetails.name}
+                        selectedLabel={initialData?.categoryDetails?.name}
                         placeholder="Select category"
                         searchPlaceholder="Search categories..."
                         disabled={isReadOnly}

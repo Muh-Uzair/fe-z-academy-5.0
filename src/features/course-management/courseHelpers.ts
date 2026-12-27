@@ -6,8 +6,11 @@ export type CourseVerificationState = "verified" | "pending" | "rejected";
 // isVerified: true                                        -> verified
 // isVerified: false && verificationRejectionReason == null -> pending
 // isVerified: false && verificationRejectionReason != null -> rejected
+type VerificationFields = Pick<CourseRecord, "isVerified"> &
+  Partial<Pick<CourseRecord, "verificationRejectionReason">>;
+
 export const getCourseVerificationState = (
-  course: Pick<CourseRecord, "isVerified" | "verificationRejectionReason">,
+  course: VerificationFields,
 ): CourseVerificationState => {
   if (course.isVerified) {
     return "verified";
@@ -21,7 +24,7 @@ export const getCourseVerificationState = (
 };
 
 export const getCourseVerificationLabel = (
-  course: Pick<CourseRecord, "isVerified" | "verificationRejectionReason">,
+  course: VerificationFields,
   variant: "detailed" | "simple" = "detailed",
 ) => {
   if (variant === "simple") {
@@ -42,7 +45,7 @@ export const getCourseVerificationLabel = (
 };
 
 export const getCourseVerificationBadgeVariant = (
-  course: Pick<CourseRecord, "isVerified" | "verificationRejectionReason">,
+  course: VerificationFields,
 ) => {
   const state = getCourseVerificationState(course);
 

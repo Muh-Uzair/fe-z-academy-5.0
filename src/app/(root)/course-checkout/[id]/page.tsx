@@ -31,14 +31,15 @@ const CourseCheckoutPage = async ({ params }: CourseCheckoutPageProps) => {
 
   const course = courseResponse.data.course;
 
-  const similarCoursesResponse = await getPublicCoursesQuery({
-    category: course.categoryDetails._id,
-    limit: 9,
-  });
-
-  const similarCourses = similarCoursesResponse.data.courses.filter(
-    (similarCourse) => similarCourse._id !== course._id,
-  );
+  // A course whose category no longer exists has no similar courses to offer.
+  const categoryId = course.categoryDetails?._id;
+  const similarCourses = categoryId
+    ? (
+        await getPublicCoursesQuery({ category: categoryId, limit: 9 })
+      ).data.courses.filter(
+        (similarCourse) => similarCourse._id !== course._id,
+      )
+    : [];
 
   const savedCards: SavedCard[] = savedCardsResponse?.data.cards ?? [];
 

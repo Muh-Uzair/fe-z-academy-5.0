@@ -35,9 +35,9 @@ export async function setDefaultCardAction(
 
   const json: SetDefaultCardResponse = await res.json();
 
-  if (json.status === "success") {
-    updateTag(CARD_TAGS.cards);
-  }
+  // Re-fetch after failures too: the card may already be gone, and a 404 can
+  // also mean Stripe was briefly unreachable.
+  updateTag(CARD_TAGS.cards);
 
   return json;
 }
@@ -56,9 +56,9 @@ export async function deleteSavedCardAction(
 
   const json: DeleteSavedCardResponse = await res.json();
 
-  if (json.status === "success") {
-    updateTag(CARD_TAGS.cards);
-  }
+  // Re-fetch after failures too: the card may already be gone, and a 404 can
+  // also mean Stripe was briefly unreachable.
+  updateTag(CARD_TAGS.cards);
 
   return json;
 }

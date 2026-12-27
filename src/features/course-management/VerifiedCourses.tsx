@@ -159,7 +159,7 @@ const VerifiedCourses = ({
           {
             key: "categoryDetails",
             label: "Category",
-            render: (value: CourseCategorySummary) => value.name,
+            render: (value?: CourseCategorySummary) => value?.name ?? "Uncategorized",
           },
           {
             key: "isVerified",

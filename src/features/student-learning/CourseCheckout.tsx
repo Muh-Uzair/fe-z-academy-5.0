@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Star, Clock, Users, Check } from "lucide-react";
@@ -84,6 +84,13 @@ const PaymentForm = ({
     defaultCard?.id || "",
   );
 
+  // Concurrent calls each create their own PaymentIntent and pending
+  // transaction, so a repeated effect run reuses the request already made.
+  const intentRequestRef = useRef<{
+    courseId: string;
+    request: ReturnType<typeof createCoursePaymentIntentAction>;
+  } | null>(null);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -92,7 +99,14 @@ const PaymentForm = ({
       setIntentError(null);
 
       try {
-        const response = await createCoursePaymentIntentAction(course._id);
+        if (intentRequestRef.current?.courseId !== course._id) {
+          intentRequestRef.current = {
+            courseId: course._id,
+            request: createCoursePaymentIntentAction(course._id),
+          };
+        }
+
+        const response = await intentRequestRef.current.request;
 
         if (cancelled) return;
 
@@ -469,7 +483,7 @@ const CourseCheckout = ({
                     <h2 className="text-2xl font-bold">{course.title}</h2>
                     <p className="text-muted-foreground font-medium">
                       By {course.instructorDetails.fullName} &bull;{" "}
-                      {course.categoryDetails.name}
+                      {course.categoryDetails?.name ?? "Uncategorized"}
                     </p>
                   </div>
                   <Badge

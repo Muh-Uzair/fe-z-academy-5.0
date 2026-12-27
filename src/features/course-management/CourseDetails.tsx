@@ -45,6 +45,7 @@ import { updateEnrollmentProgressAction } from "@/services/enrollment/actions";
 import type {
   CourseListItem,
   CourseRefundEligibility,
+  PublicCourseListItem,
   UploadCourseThumbnailResponse,
   UploadCourseVideoResponse,
 } from "@/response-types/courseResponseTypes";
@@ -60,9 +61,13 @@ import {
 
 type CourseViewerRole = "student" | "instructor" | "admin";
 
+// Visitors from the browse page get the public shape, which has no revenue or
+// review-note fields.
+type ViewableCourse = PublicCourseListItem & Partial<CourseListItem>;
+
 interface CourseDetailsProps {
   viewerRole: CourseViewerRole;
-  course: CourseListItem;
+  course: ViewableCourse;
   categories: Category[];
   categoriesPagination: Pagination;
   categorySearch: string;
@@ -317,7 +322,7 @@ const CourseDetails = ({
             <Card className="lg:col-span-2">
               <CardHeader>
                 <CardTitle>{course.title}</CardTitle>
-                <CardDescription>{course.categoryDetails.name}</CardDescription>
+                <CardDescription>{course.categoryDetails?.name ?? "Uncategorized"}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
@@ -572,4 +577,4 @@ const CourseDetails = ({
 };
 
 export default CourseDetails;
-export type { CourseDetailsProps, CourseViewerRole };
+export type { CourseDetailsProps, CourseViewerRole, ViewableCourse };

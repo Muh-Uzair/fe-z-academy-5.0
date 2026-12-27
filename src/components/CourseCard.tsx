@@ -77,7 +77,7 @@ const CourseCard = ({ course, footer = null, mode = "default" }: CourseCardProps
         {/* Category Badge */}
         <div className="absolute top-3 left-3">
           <Badge variant="secondary" className="shadow-sm bg-background/95 backdrop-blur-sm hover:bg-background border border-border/50">
-            {course.categoryDetails?.name || course.category}
+            {course.categoryDetails?.name || course.category || "Uncategorized"}
           </Badge>
         </div>
       </div>

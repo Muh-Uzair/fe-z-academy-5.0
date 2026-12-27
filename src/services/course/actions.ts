@@ -128,7 +128,9 @@ export async function updateCourseAction(
 
   const json: UpdateCourseResponse = await res.json();
 
-  if (json.status === "success") {
+  // A server error can arrive after the change was saved (e.g. S3 cleanup
+  // failed), so refresh unless the request was rejected outright.
+  if (json.status !== "fail") {
     updateTag(COURSE_TAGS.courses);
     updateTag(COURSE_TAGS.publicCourses);
     updateTag(COURSE_TAGS.featuredCourses);
@@ -169,7 +171,9 @@ export async function deleteCourseAction(
 
   const json: DeleteCourseResponse = await res.json();
 
-  if (json.status === "success") {
+  // A server error can arrive after the change was saved (e.g. S3 cleanup
+  // failed), so refresh unless the request was rejected outright.
+  if (json.status !== "fail") {
     updateTag(COURSE_TAGS.courses);
     updateTag(COURSE_TAGS.publicCourses);
     updateTag(COURSE_TAGS.featuredCourses);

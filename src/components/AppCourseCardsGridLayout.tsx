@@ -4,11 +4,11 @@ import React, { ReactNode } from "react";
 import CourseCard from "@/components/CourseCard";
 import { Button } from "@/components/ui/button";
 import type { Pagination as PaginationMeta } from "@/response-types/userResponseTypes";
-import type { CourseListItem } from "@/response-types/courseResponseTypes";
+import type { PublicCourseListItem } from "@/response-types/courseResponseTypes";
 
-// Extend CourseListItem to allow the optional totalDurationWatchedInMinutes
+// Extend the public course shape (the fields every list has) to allow the optional totalDurationWatchedInMinutes
 // and watchedCompletely fields used by the "in-progress" mode (student continue-watching).
-type Course = Omit<CourseListItem, "videoUrl"> & {
+type Course = PublicCourseListItem & {
   videoUrl?: string;
   totalDurationWatchedInMinutes?: number;
   watchedCompletely?: boolean;

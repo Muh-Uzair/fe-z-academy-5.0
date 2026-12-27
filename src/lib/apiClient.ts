@@ -46,6 +46,26 @@ export async function apiClient(
     headers,
   });
 
+  return res.status >= 500 ? hideTechnicalError(res) : res;
+}
 
-  return res;
+// Some 500/502 responses carry internal details in `message`
+// ("Transaction failed during <step>: <reason>"). The backend asks clients not
+// to display those, so log them and pass on a generic message instead.
+async function hideTechnicalError(res: Response) {
+  const body = await res
+    .clone()
+    .json()
+    .catch(() => null);
+
+  if (!body?.message?.startsWith("Transaction failed during")) {
+    return res;
+  }
+
+  console.error("Backend error:", res.status, body.message);
+
+  return Response.json(
+    { ...body, message: "Something went wrong. Please try again later." },
+    { status: res.status },
+  );
 }
